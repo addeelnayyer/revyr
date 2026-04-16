@@ -21,4 +21,6 @@ export const router = createBrowserRouter([
       { path: 'crm-status', element: <CrmStatusPage /> },
     ],
   },
-]);
+], {
+  basename: import.meta.env.BASE_URL.replace(/\/$/, ''),
+});
