@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# Revyr — Call Management POC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A proof-of-concept SaaS dashboard for call management with CRM integration status tracking.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + TypeScript
+- **Vite 8** (build tool)
+- **Tailwind CSS v4** (styling)
+- **TanStack Query** (data fetching & caching)
+- **React Router v6** (routing)
+- **MSW** (Mock Service Worker for API mocking)
+- **Lucide React** (icons)
 
-## React Compiler
+## Screens
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Screen | Route | Description |
+|--------|-------|-------------|
+| Call Logs | `/calls` | Paginated, filterable table of all calls |
+| Call Details | `/calls/:id` | Full metadata, audio player, transcript |
+| Users | `/users` | User directory with roles and stats |
+| User Details | `/users/:id` | Profile, recent calls, assigned devices |
+| Devices | `/devices` | Device inventory with status tracking |
+| CRM Status | `/crm-status` | Integration cards for Salesforce, HubSpot, Zoho |
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+All API calls are intercepted by MSW — no backend required.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
+
 ```
+src/
+├── api/           # TanStack Query hooks + API client
+├── components/
+│   ├── ui/        # Button, Badge, Card
+│   ├── layout/    # AppShell, Sidebar, PageContainer
+│   ├── data-table/# Generic DataTable<T>
+│   ├── audio-player/
+│   ├── transcript/
+│   ├── states/    # Loading, Empty, Error states
+│   └── filters/   # SearchInput, StatusFilter
+├── pages/         # Route-level page components
+├── mocks/         # MSW handlers + fixture data
+├── types/         # Shared TypeScript types
+├── lib/           # Utility functions
+├── routes.tsx     # Router config
+└── App.tsx        # Root (QueryClient + Router)
+```
+
+## Features
+
+- ✅ Responsive design (mobile sidebar, card layout on small screens)
+- ✅ Loading skeletons, empty states, error states on every page
+- ✅ Reusable DataTable with sorting and pagination
+- ✅ Simulated audio player with transcript sync
+- ✅ CRM connect/disconnect/retry actions (mock)
+- ✅ Debounced search, status filters, direction filters
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Type-check + production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview production build |
